@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Moelwyn Pharmacy — Common Ailments</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --g1:#0c3d2b;--g2:#155e42;--g3:#1e8a5e;
+  --gold:#f0c93a;--gold2:#f7e08a;
+  --cream:#f5f0e8;--white:#fff;
+  --text:#0c2b1e;--mid:#3a5a47;
+  --radius:18px;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);min-height:100vh;overflow-x:hidden}
+
+/* ── VIEWS ── */
+.view{display:none;min-height:100vh;flex-direction:column}
+.view.active{display:flex}
+
+/* ══════════════════════════════════
+   HOME VIEW
+══════════════════════════════════ */
+.home-hero{
+  background:var(--g1);
+  background-image:
+    radial-gradient(ellipse 65% 55% at 90% 8%,rgba(240,201,58,.18) 0%,transparent 60%),
+    radial-gradient(ellipse 55% 65% at 5% 92%,rgba(30,138,94,.35) 0%,transparent 60%);
+  padding:44px 22px 36px;text-align:center;position:relative;overflow:hidden
+}
+.home-hero::after{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(circle,rgba(240,201,58,.22) 1px,transparent 1px);
+  background-size:26px 26px;opacity:.15;pointer-events:none
+}
+.logo-mark{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:68px;height:68px;
+  background:rgba(240,201,58,.14);border:1.5px solid rgba(240,201,58,.38);
+  border-radius:50%;font-size:30px;margin-bottom:18px;
+  position:relative;z-index:2;animation:pulse 3.5s ease-in-out infinite
+}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.home-eyebrow{font-size:11px;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:12px;position:relative;z-index:2;opacity:0;animation:fadeUp .5s .1s both}
+.home-hero h1{font-family:'DM Serif Display',serif;font-size:clamp(26px,7.5vw,40px);color:var(--white);line-height:1.15;margin-bottom:8px;position:relative;z-index:2;opacity:0;animation:fadeUp .5s .2s both}
+.home-hero h1 em{font-style:italic;color:var(--gold)}
+.home-sub{font-size:13px;color:rgba(255,255,255,.6);font-weight:300;margin-bottom:20px;position:relative;z-index:2;opacity:0;animation:fadeUp .5s .3s both}
+.home-prompt{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:50px;padding:10px 20px;font-size:13px;color:rgba(255,255,255,.9);position:relative;z-index:2;opacity:0;animation:fadeUp .5s .42s both}
+.home-prompt strong{color:var(--gold)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* Trust strip */
+.trust-strip{display:flex;background:var(--g2);padding:12px 10px}
+.ti{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 4px;border-right:1px solid rgba(255,255,255,.12)}
+.ti:last-child{border-right:none}
+.ti-ico{font-size:16px;margin-bottom:4px}
+.ti-txt{font-size:9px;color:rgba(255,255,255,.6);line-height:1.35}
+.ti-txt strong{display:block;font-size:10.5px;color:var(--gold);font-weight:600;margin-bottom:1px}
+
+/* Search */
+.search-wrap{padding:18px 18px 8px}
+.search-box{
+  display:flex;align-items:center;gap:10px;
+  background:var(--white);border:1.5px solid #c8e8d8;border-radius:14px;
+  padding:12px 16px;
+}
+.search-box input{
+  flex:1;border:none;outline:none;font-size:14px;font-family:'DM Sans',sans-serif;
+  color:var(--text);background:transparent
+}
+.search-box input::placeholder{color:#8aaa97}
+.search-ico{font-size:18px;flex-shrink:0}
+
+/* No results */
+.no-results{display:none;text-align:center;padding:32px 22px;color:var(--mid);font-size:14px}
+
+/* Category section */
+.cats-wrap{padding:6px 18px 16px}
+.cat-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--mid);font-weight:600;margin-bottom:12px;margin-top:14px}
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat-card{
+  background:var(--white);border:1.5px solid #c8e8d8;border-radius:16px;
+  padding:16px 14px;cursor:pointer;
+  transition:all .2s cubic-bezier(.34,1.56,.64,1);
+  -webkit-user-select:none;user-select:none;
+  display:flex;align-items:center;gap:12px
+}
+.cat-card:active{transform:scale(.96)}
+.cat-ico{width:44px;height:44px;border-radius:12px;background:#eaf5ee;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.cat-info{flex:1;min-width:0}
+.cat-name{font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px}
+.cat-count{font-size:11px;color:var(--mid)}
+.cat-arrow{font-size:14px;color:#c8e8d8}
+
+/* Condition search results (flat list) */
+.search-results{padding:0 18px 24px;display:none}
+.sr-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--mid);font-weight:600;margin-bottom:12px}
+.sr-item{
+  background:var(--white);border:1.5px solid #c8e8d8;border-radius:14px;
+  padding:14px 16px;margin-bottom:8px;cursor:pointer;
+  display:flex;align-items:center;gap:12px;
+  transition:all .18s ease;
+}
+.sr-item:active{transform:scale(.98)}
+.sr-ico{font-size:22px;width:38px;text-align:center;flex-shrink:0}
+.sr-name{font-size:14px;font-weight:600;color:var(--text)}
+.sr-cat{font-size:11px;color:var(--mid)}
+
+/* Home footer */
+.home-footer{background:var(--g1);padding:24px 22px;text-align:center;margin-top:auto}
+.hf-name{font-family:'DM Serif Display',serif;font-size:22px;color:var(--white);margin-bottom:3px}
+.hf-name em{font-style:italic;color:var(--gold)}
+.hf-loc{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.38);margin-bottom:12px}
+.hf-nhs{display:inline-block;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:50px;padding:6px 16px;font-size:10px;color:rgba(255,255,255,.4);letter-spacing:1px}
+
+/* ══════════════════════════════════
+   CATEGORY VIEW
+══════════════════════════════════ */
+.cat-view-header{
+  background:var(--g1);padding:52px 22px 28px;position:relative;
+  background-image:radial-gradient(ellipse 65% 55% at 90% 8%,rgba(240,201,58,.15) 0%,transparent 60%)
+}
+.back-btn{
+  position:absolute;top:16px;left:16px;
+  width:38px;height:38px;border-radius:50%;
+  background:rgba(255,255,255,.12);border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;color:var(--white)
+}
+.cv-icon{font-size:40px;margin-bottom:10px}
+.cv-title{font-family:'DM Serif Display',serif;font-size:clamp(24px,7vw,36px);color:var(--white);margin-bottom:6px}
+.cv-sub{font-size:13px;color:rgba(255,255,255,.55);font-weight:300}
+
+.conditions-list{padding:20px 18px 32px}
+.cond-item{
+  background:var(--white);border:1.5px solid #c8e8d8;border-radius:14px;
+  padding:16px;margin-bottom:10px;cursor:pointer;
+  display:flex;align-items:center;gap:14px;
+  transition:all .2s cubic-bezier(.34,1.56,.64,1)
+}
+.cond-item:active{transform:scale(.97);border-color:var(--g2);background:var(--g1)}
+.cond-item:active .cond-name,.cond-item:active .cond-hint{color:var(--white)}
+.cond-ico{font-size:26px;width:42px;text-align:center;flex-shrink:0}
+.cond-info{flex:1}
+.cond-name{font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px;transition:color .2s}
+.cond-hint{font-size:12px;color:var(--mid);font-weight:300;transition:color .2s}
+.cond-chev{font-size:16px;color:#c8e8d8;flex-shrink:0}
+
+/* ══════════════════════════════════
+   CONDITION DETAIL VIEW
+══════════════════════════════════ */
+.detail-hero{
+  background:var(--g1);padding:52px 22px 32px;text-align:center;position:relative;overflow:hidden;
+  background-image:radial-gradient(ellipse 65% 55% at 90% 8%,rgba(240,201,58,.18) 0%,transparent 60%)
+}
+.detail-hero::after{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(circle,rgba(240,201,58,.22) 1px,transparent 1px);
+  background-size:26px 26px;opacity:.14;pointer-events:none
+}
+.detail-back{position:absolute;top:16px;left:16px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--white)}
+.detail-big-ico{font-size:54px;margin-bottom:14px;position:relative;z-index:2;animation:pulse 3.5s ease-in-out infinite}
+.detail-eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:10px;position:relative;z-index:2}
+.detail-title{font-family:'DM Serif Display',serif;font-size:clamp(26px,7.5vw,38px);color:var(--white);line-height:1.1;margin-bottom:8px;position:relative;z-index:2}
+.detail-title em{font-style:italic;color:var(--gold)}
+.detail-tagline{font-size:13px;color:rgba(255,255,255,.6);font-weight:300;position:relative;z-index:2}
+
+/* Warm message card */
+.warm-card{
+  margin:20px 18px 0;
+  background:var(--g1);border-radius:20px;padding:22px 18px;
+  background-image:radial-gradient(ellipse 60% 50% at 90% 0%,rgba(240,201,58,.12) 0%,transparent 60%)
+}
+.wc-greet{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:8px}
+.wc-head{font-family:'DM Serif Display',serif;font-size:clamp(18px,5vw,24px);color:var(--white);font-style:italic;line-height:1.3;margin-bottom:10px}
+.wc-body{font-size:13.5px;color:rgba(255,255,255,.72);line-height:1.65;font-weight:300}
+.wc-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.wc-tag{background:rgba(255,255,255,.08);border:1px solid rgba(240,201,58,.28);border-radius:50px;padding:4px 11px;font-size:10.5px;color:var(--gold2);font-weight:500}
+
+/* Symptoms */
+.symptoms-section{padding:18px 18px 0}
+.sec-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--mid);font-weight:600;margin-bottom:12px}
+.symptom-chips{display:flex;flex-wrap:wrap;gap:8px}
+.sym-chip{background:var(--white);border:1.5px solid #c8e8d8;border-radius:50px;padding:8px 14px;font-size:12px;color:var(--text);font-weight:500}
+
+/* CTA */
+.detail-cta{padding:18px 18px 12px}
+.cta-btn{width:100%;background:var(--gold);border:none;border-radius:16px;padding:19px 20px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;box-shadow:0 4px 20px rgba(240,201,58,.4);transition:all .2s cubic-bezier(.34,1.56,.64,1);-webkit-user-select:none;user-select:none}
+.cta-btn:active{transform:scale(.97);box-shadow:none}
+.cta-l{text-align:left}
+.cta-t{font-family:'DM Serif Display',serif;font-size:18px;color:var(--g1);margin-bottom:3px}
+.cta-s{font-size:11.5px;color:#2a5a38}
+.cta-circle{width:42px;height:42px;background:var(--g1);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:19px;flex-shrink:0}
+
+/* Info chips */
+.chips-row{display:flex;gap:9px;padding:0 18px 28px}
+.chip{flex:1;background:var(--white);border:1.5px solid #c8e8d8;border-radius:13px;padding:12px 8px;text-align:center}
+.ch-ico{font-size:18px;margin-bottom:5px}
+.ch-lbl{font-size:9.5px;color:var(--mid);font-weight:500;line-height:1.4}
+
+/* Detail footer */
+.detail-footer{background:var(--g1);padding:26px 22px 36px;text-align:center;margin-top:auto}
+.df-name{font-family:'DM Serif Display',serif;font-size:24px;color:var(--white);margin-bottom:4px}
+.df-name em{font-style:italic;color:var(--gold)}
+.df-loc{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.38);margin-bottom:14px}
+.df-line{font-size:13px;color:rgba(255,255,255,.5);font-style:italic;line-height:1.6;margin-bottom:14px;font-family:'DM Serif Display',serif}
+.df-nhs{display:inline-block;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:50px;padding:6px 16px;font-size:10px;color:rgba(255,255,255,.38);letter-spacing:1px}
+
+/* Particles */
+#particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.p{position:absolute;border-radius:50%;background:var(--gold);opacity:0;animation:drift linear infinite}
+@keyframes drift{0%{opacity:0;transform:translateY(100vh) scale(.5)}8%{opacity:.22}92%{opacity:.08}100%{opacity:0;transform:translateY(-8vh) translateX(20px) scale(1.2)}}
+</style>
+</head>
+<body>
+<div id="particles"></div>
+
+<!-- ══════════════════════════════════
+     VIEW 1: HOME
+══════════════════════════════════ -->
+<div class="view active" id="homeView">
+
+  <div class="home-hero">
+    <div class="logo-mark">🏥</div>
+    <p class="home-eyebrow">Moelwyn Pharmacy · Blaenau Ffestiniog</p>
+    <h1>Not feeling <em>yourself?</em><br>We can help.</h1>
+    <p class="home-sub">NHS Common Ailments Service · 27 conditions · Free for eligible patients</p>
+    <p class="home-prompt">Find your condition — <strong>search or browse below 👇</strong></p>
+  </div>
+
+  <div class="trust-strip">
+    <div class="ti"><div class="ti-ico">💚</div><div class="ti-txt"><strong>Free</strong>on NHS</div></div>
+    <div class="ti"><div class="ti-ico">🚶</div><div class="ti-txt"><strong>Walk in</strong>no appt</div></div>
+    <div class="ti"><div class="ti-ico">⚡</div><div class="ti-txt"><strong>Fast</strong>relief</div></div>
+    <div class="ti"><div class="ti-ico">🤝</div><div class="ti-txt"><strong>Personal</strong>care</div></div>
+  </div>
+
+  <div class="search-wrap">
+    <div class="search-box">
+      <span class="search-ico">🔍</span>
+      <input type="text" id="searchInput" placeholder="Search conditions..." oninput="doSearch(this.value)">
+    </div>
+  </div>
+
+  <div class="no-results" id="noResults">No conditions found. Try a different search.</div>
+  <div class="search-results" id="searchResults"><p class="sr-label">Results</p><div id="srList"></div></div>
+
+  <div class="cats-wrap" id="catsWrap">
+    <p class="cat-label">Browse by type</p>
+    <div class="cat-grid" id="catGrid"></div>
+  </div>
+
+  <div class="home-footer">
+    <div class="hf-name"><em>Moelwyn</em> Pharmacy</div>
+    <div class="hf-loc">Blaenau Ffestiniog</div>
+    <div class="hf-nhs">NHS Common Ailments Service Provider</div>
+  </div>
+
+</div><!-- /homeView -->
+
+<!-- ══════════════════════════════════
+     VIEW 2: CATEGORY
+══════════════════════════════════ -->
+<div class="view" id="catView">
+  <div class="cat-view-header">
+    <button class="back-btn" onclick="showHome()">←</button>
+    <div class="cv-icon" id="cvIcon"></div>
+    <div class="cv-title" id="cvTitle"></div>
+    <div class="cv-sub" id="cvSub"></div>
+  </div>
+  <div class="conditions-list" id="condList"></div>
+</div>
+
+<!-- ══════════════════════════════════
+     VIEW 3: CONDITION DETAIL
+══════════════════════════════════ -->
+<div class="view" id="detailView">
+  <div class="detail-hero">
+    <button class="detail-back" id="detailBack" onclick="goBack()">←</button>
+    <div class="detail-big-ico" id="dIco"></div>
+    <p class="detail-eyebrow">NHS Common Ailments Service</p>
+    <h1 class="detail-title" id="dTitle"></h1>
+    <p class="detail-tagline" id="dTagline"></p>
+  </div>
+
+  <div class="warm-card">
+    <p class="wc-greet" id="wcGreet"></p>
+    <p class="wc-head"  id="wcHead"></p>
+    <p class="wc-body"  id="wcBody"></p>
+    <div class="wc-tags" id="wcTags"></div>
+  </div>
+
+  <div class="symptoms-section">
+    <p class="sec-label">Common symptoms</p>
+    <div class="symptom-chips" id="symChips"></div>
+  </div>
+
+  <div class="detail-cta">
+    <button class="cta-btn" onclick="ctaTap()">
+      <div class="cta-l">
+        <div class="cta-t">Come and see us today</div>
+        <div class="cta-s">No appointment · No GP needed · Just walk in</div>
+      </div>
+      <div class="cta-circle">→</div>
+    </button>
+  </div>
+
+  <div class="chips-row">
+    <div class="chip"><div class="ch-ico">💚</div><div class="ch-lbl">Free on NHS</div></div>
+    <div class="chip"><div class="ch-ico">🚶</div><div class="ch-lbl">Walk in anytime</div></div>
+    <div class="chip"><div class="ch-ico">🤝</div><div class="ch-lbl">Personal care</div></div>
+  </div>
+
+  <div class="detail-footer">
+    <div class="df-name"><em>Moelwyn</em> Pharmacy</div>
+    <div class="df-loc">Blaenau Ffestiniog</div>
+    <div class="df-line">"We're your neighbours — and we're here<br>to help you feel better, fast."</div>
+    <div class="df-nhs">NHS Common Ailments Service Provider</div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════
+//  DATA — All 27 NHS Wales CAS conditions
+// ════════════════════════════════════
+const CATS = [
+  {id:'skin', name:'Skin & Hair', ico:'🩺', color:'#eaf5ee',
+   sub:'8 conditions including acne, eczema & fungal infections'},
+  {id:'throat', name:'Throat & Breathing', ico:'🤒', color:'#fef9ec',
+   sub:'2 conditions including sore throat & hay fever'},
+  {id:'digestive', name:'Digestive Health', ico:'🫁', color:'#eaf5ee',
+   sub:'5 conditions including constipation & heartburn'},
+  {id:'eyes', name:'Eyes', ico:'👁️', color:'#ecf4ff',
+   sub:'2 conditions including conjunctivitis & dry eyes'},
+  {id:'babies', name:'Babies & Children', ico:'👶', color:'#fff4ec',
+   sub:'4 conditions including teething & nappy rash'},
+  {id:'pain', name:'Pain & Comfort', ico:'💆', color:'#fef9ec',
+   sub:'2 conditions including back pain'},
+  {id:'womens', name:"Women's Health", ico:'🌸', color:'#fceef5',
+   sub:'2 conditions including UTI & thrush'},
+  {id:'mouth', name:'Mouth & Throat', ico:'🦷', color:'#eaf5ee',
+   sub:'2 conditions including mouth ulcers & oral thrush'},
+];
+
+const CONDITIONS = [
+  // ── SKIN & HAIR ──
+  {id:'acne', cat:'skin', ico:'✨', name:'Acne Vulgaris',
+   tagline:'Spots and breakouts that are affecting your confidence',
+   greet:'Your skin deserves better care 💛',
+   head:'Acne isn\'t something you just have to live with — and it\'s nothing to be embarrassed about.',
+   body:'We see this every day and we\'re here to help, not to judge. Our pharmacist can recommend treatments that actually work. Just walk in — no appointment needed, and free on the NHS for eligible patients.',
+   symptoms:['Spots & pimples','Blackheads','Whiteheads','Oily skin','Redness','Scarring'],
+   tags:['Free on the NHS','Personal, caring advice','No appointment needed']},
+
+  {id:'athletes', cat:'skin', ico:'🦶', name:'Athlete\'s Foot',
+   tagline:'That itchy, burning feeling between your toes',
+   greet:'You don\'t have to put up with that itch 🦶',
+   head:'Athlete\'s foot is incredibly common — and very treatable.',
+   body:'We have creams that clear it up properly, not just mask it. No need to book a GP. Walk straight in, and if you\'re eligible it won\'t cost you a thing on the NHS.',
+   symptoms:['Itching between toes','Burning or stinging','Cracked, flaky skin','Redness','Blistering'],
+   tags:['Fast relief available','No appointment needed','Free on the NHS']},
+
+  {id:'coldsores', cat:'skin', ico:'💋', name:'Cold Sores',
+   tagline:'That familiar tingle warning you one\'s on the way',
+   greet:'That tingle is your signal — act fast 💛',
+   head:'The sooner you treat a cold sore, the better. If you\'ve caught that early warning tingle, now is the time to come in.',
+   body:'We can get you the right treatment quickly — no waiting for a GP appointment. Just walk in, and it\'s free on the NHS for eligible patients.',
+   symptoms:['Tingling or itching','Small fluid-filled blisters','Soreness around the lip','Crusting as it heals'],
+   tags:['Act early for best results','No appointment needed','Free on the NHS']},
+
+  {id:'dryskin', cat:'skin', ico:'🧴', name:'Dry Skin, Dermatitis & Eczema',
+   tagline:'Skin that\'s itchy, cracked or flaring up',
+   greet:'Your skin is telling you it needs some help 🧴',
+   head:'Dry skin and eczema can make life really uncomfortable — especially when it flares up. You shouldn\'t have to just manage it on your own.',
+   body:'Our pharmacist will take the time to look at what\'s going on and find the right treatment for your skin. Walk in any time, no appointment needed, and free on the NHS for eligible patients.',
+   symptoms:['Dry, itchy patches','Redness & inflammation','Cracked skin','Scaling or flaking','Soreness'],
+   tags:['Personalised advice','No appointment needed','Free on the NHS']},
+
+  {id:'headlice', cat:'skin', ico:'🦟', name:'Head Lice',
+   tagline:'Found nits? Don\'t panic — it happens to everyone',
+   greet:'Head lice are more common than you think 💛',
+   head:'Finding head lice can be a stressful moment — especially in a school-age child. But it\'s nothing to be ashamed of and we can help you sort it quickly.',
+   body:'We\'ll point you to exactly what works and make sure the whole family is covered. Walk straight in — no appointment, and free on the NHS for eligible patients.',
+   symptoms:['Itchy scalp','Visible lice or eggs (nits)','Scratching','Feeling something moving'],
+   tags:['Quick, effective treatment','No appointment needed','Free on the NHS']},
+
+  {id:'ringworm', cat:'skin', ico:'🔵', name:'Ringworm, Tinea & Intertrigo',
+   tagline:'A ring-shaped rash or fungal skin infection',
+   greet:'A fungal infection is nothing to be embarrassed about 💛',
+   head:'Despite the name, ringworm has nothing to do with worms — it\'s a fungal infection that\'s easily treated.',
+   body:'Our pharmacist can identify what you\'re dealing with and get you the right treatment. No appointment needed, and free on the NHS for eligible patients.',
+   symptoms:['Ring-shaped red patches','Itching','Scaly or inflamed skin','Rash in skin folds','Spreading patches'],
+   tags:['Correct diagnosis & treatment','No appointment needed','Free on the NHS']},
+
+  {id:'scabies', cat:'skin', ico:'😣', name:'Scabies',
+   tagline:'Intense itching that gets worse at night',
+   greet:'That itching that won\'t stop — we can help 💛',
+   head:'Scabies is more common than people think, and it can be completely treated. The relentless itching, especially at night, is miserable — but there\'s no need to suffer.',
+   body:'Our pharmacist will treat this with complete discretion. Walk in, no appointment needed, and free on the NHS for eligible patients.',
+   symptoms:['Intense itching, worse at night','Pimple-like rash','Small blisters or sores','Thin irregular lines on skin','Rash in skin folds'],
+   tags:['Discreet, caring service','No appointment needed','Free on the NHS']},
+
+  {id:'warts', cat:'skin', ico:'🌱', name:'Warts & Verrucae',
+   tagline:'Stubborn growths that just won\'t budge',
+   greet:'We can help shift those stubborn warts 💛',
+   head:'Warts and verrucae can be painful and embarrassing — and over-the-counter treatments don\'t always cut it.',
+   body:'Come and see us and we\'ll find the most effective treatment for you. No appointment needed, and free on the NHS for eligible patients.',
+   symptoms:['Rough skin growth','Pain when walking (verrucae)','Small black dots within wart','Spreading to other areas'],
+   tags:['Effective treatment options','No appointment needed','Free on the NHS']},
+
+  // ── THROAT & BREATHING ──
+  {id:'rhinitis', cat:'throat', ico:'🌿', name:'Allergic Rhinitis (Hay Fever)',
+   tagline:'Sneezing, itchy eyes and a streaming nose',
+   greet:'Hay fever is exhausting — let\'s sort it 🌿',
+   head:'When the pollen count rises, it can make every day feel like a struggle. The sneezing, the itching, the tired, foggy feeling — you shouldn\'t just have to put up with it.',
+   body:'Our pharmacist at Moelwyn will find the right treatment for your symptoms — quickly, kindly, and at no cost if you\'re eligible on the NHS. Just walk in.',
+   symptoms:['Sneezing','Runny or blocked nose','Itchy, watery eyes','Itchy throat','Headache','Exhaustion'],
+   tags:['Fast relief available','No appointment needed','Free on the NHS']},
+
+  {id:'sorethroat', cat:'throat', ico:'🤒', name:'Sore Throat',
+   tagline:'That raw, painful, scratchy swallow',
+   greet:'A bad sore throat is really miserable 🤒',
+   head:'Whether it\'s viral or bacterial, a sore throat can make eating, drinking and even talking painful. You don\'t have to wait to see a GP.',
+   body:'Our pharmacist can assess your throat and — if needed — provide prescription-strength antibiotics through the NHS Common Ailments Service. No appointment, no fuss.',
+   symptoms:['Pain when swallowing','Scratchy or raw feeling','Red throat','Swollen glands','Fever','Hoarse voice'],
+   tags:['Antibiotics available if needed','No appointment needed','Free on the NHS']},
+
+  // ── DIGESTIVE ──
+  {id:'constipation', cat:'digestive', ico:'😣', name:'Constipation',
+   tagline:'When things just aren\'t moving properly',
+   greet:'It\'s uncomfortable, but we\'re here to help 💛',
+   head:'Constipation can be really uncomfortable and affect how you feel all day. There\'s no need to be embarrassed — this is exactly what we\'re here for.',
+   body:'Our pharmacist will find the right treatment to get things moving comfortably. Walk in any time, no appointment needed, and free on the NHS for eligible patients.',
+   symptoms:['Fewer than 3 stools per week','Straining','Hard or lumpy stools','Feeling of incomplete emptying','Bloating','Stomach discomfort'],
+   tags:['Quick relief available','No appointment needed','Free on the NHS']},
+
+  {id:'diarrhoea', cat:'digestive', ico:'🚨', name:'Diarrhoea',
+   tagline:'Stomach really letting you down',
+   greet:'When your stomach is in revolt, we can help 💛',
+   head:'Diarrhoea is draining and disruptive. Most cases pass on their own, but we can help you manage it and advise when to seek further help.',
+   body:'Come in and our pharmacist will give you the right advice and treatments to help you recover comfortably. Walk in, no appointment needed — and free on the NHS for eligible patients.',
+   symptoms:['Loose, watery stools','Stomach cramps','Nausea','Urgency to go','Bloating','Dehydration symptoms'],
+   tags:['Helpful advice & treatment','No appointment needed','Free on the NHS']},
+
+  {id:'dyspepsia', cat:'digestive', ico:'🔥', name:'Dyspepsia (Heartburn & Indigestion)',
+   tagline:'That burning, bloated, uncomfortable feeling',
+   greet:'That burning feeling in your chest or stomach 🔥',
+   head:'Heartburn and indigestion can make meals something to dread. If it\'s happening regularly, we can help you manage it properly.',
+   body:'Our pharmacist can recommend effective treatments and advice. No need to battle through it — walk in any time. Free on the NHS for eligible patients.',
+   symptoms:['Burning sensation','Bloating','Feeling full quickly','Belching','Nausea','Acid taste in mouth'],
+   tags:['Effective treatments available','No appointment needed','Free on the NHS']},
+
+  {id:'haemorrhoids', cat:'digestive', ico:'💛', name:'Haemorrhoids (Piles)',
+   tagline:'A painful, common problem we treat every day',
+   greet:'It\'s more common than you think — and very treatable 💛',
+   head:'Haemorrhoids can be really uncomfortable and affect your daily life. We understand it can feel embarrassing to bring up, but this is a very common condition and we treat it with complete discretion.',
+   body:'Walk in and our pharmacist will help you find the right treatment. No appointment needed, completely private, and free on the NHS for eligible patients.',
+   symptoms:['Pain or discomfort','Bleeding after passing a stool','Itching around the back passage','Swelling','Mucus discharge'],
+   tags:['Discreet & caring','No appointment needed','Free on the NHS']},
+
+  {id:'threadworms', cat:'digestive', ico:'😴', name:'Threadworms',
+   tagline:'Itching that won\'t stop — especially at night',
+   greet:'Threadworms are very common — and very treatable 💛',
+   head:'Finding threadworms, especially in children, can be alarming. But they\'re incredibly common and easy to treat. There is absolutely nothing to be ashamed of.',
+   body:'We\'ll sort the whole family out quickly and discreetly. Walk in, no appointment needed, and free on the NHS for eligible patients.',
+   symptoms:['Intense itching around the bottom','Worse at night','Disturbed sleep','Visible worms in stools','Irritability in children'],
+   tags:['Family treatment available','No appointment needed','Free on the NHS']},
+
+  // ── EYES ──
+  {id:'conjunctivitis', cat:'eyes', ico:'👁️', name:'Bacterial Conjunctivitis',
+   tagline:'Sticky, sore, gunky eyes that need attention',
+   greet:'Those sore, gunky eyes need some proper care 👁️',
+   head:'Bacterial conjunctivitis can spread quickly and is very uncomfortable. Getting the right treatment early makes all the difference.',
+   body:'We can provide prescription-strength eye drops without a GP appointment. Walk in, and if you\'re eligible it\'s free on the NHS. Important: if you have an eye condition, it\'s worth visiting your optometrist too.',
+   symptoms:['Red or pink eye','Yellow or green discharge','Sticky eyelids in the morning','Gritty feeling','Watering eyes','Mild pain or discomfort'],
+   tags:['Prescription drops available','No appointment needed','Free on the NHS']},
+
+  {id:'dryeye', cat:'eyes', ico:'💧', name:'Dry Eye Disease',
+   tagline:'Eyes that burn, sting or feel gritty',
+   greet:'Those dry, tired eyes deserve relief 💧',
+   head:'Dry eye disease is more than just a minor irritation — that gritty, burning feeling can make every day uncomfortable.',
+   body:'We can recommend the right eye drops and treatments to give you proper, lasting relief. Just walk in, no appointment needed, and free on the NHS for eligible patients.',
+   symptoms:['Burning or stinging','Gritty sensation','Redness','Blurred vision','Sensitivity to light','Feeling of something in eye'],
+   tags:['Fast, lasting relief','No appointment needed','Free on the NHS']},
+
+  // ── BABIES & CHILDREN ──
+  {id:'chickenpox', cat:'babies', ico:'🐤', name:'Chickenpox',
+   tagline:'For children under 14 with the tell-tale spots',
+   greet:'Chickenpox in little ones is tough on everyone 🐤',
+   head:'Watching your child covered in itchy spots is heartbreaking. The good news is we can help manage their discomfort and make sure they get better as quickly as possible.',
+   body:'Our pharmacist will give you the right treatments and advice for your child. Walk in today — no appointment needed, and free on the NHS for eligible children under 14.',
+   symptoms:['Itchy red spots','Blisters that crust over','Fever','Feeling unwell','Loss of appetite','Tiredness'],
+   tags:['For children under 14','No appointment needed','Free on the NHS']},
+
+  {id:'colic', cat:'babies', ico:'👶', name:'Infantile Colic',
+   tagline:'Your baby crying in pain and you feel helpless',
+   greet:'We know how distressing this is for you both 👶',
+   head:'Colic can be one of the most stressful things a new parent goes through. Listening to your baby cry in pain and not knowing how to help is heartbreaking.',
+   body:'We\'re here for you both. Our pharmacist will talk it through with you and find something that helps. No appointment needed — just come in. Free on the NHS for eligible patients.',
+   symptoms:['Inconsolable crying','Crying after feeding','Baby pulling up legs','Distended or tight tummy','Red face during crying episode'],
+   tags:['We\'re here for you both','No appointment needed','Free on the NHS']},
+
+  {id:'nappyrash', cat:'babies', ico:'🌸', name:'Nappy Rash',
+   tagline:'Your baby\'s skin is sore and needs soothing',
+   greet:'Your baby\'s comfort matters to us too 🌸',
+   head:'Nappy rash can make your baby very uncomfortable — and it can feel worrying when it doesn\'t clear up on its own.',
+   body:'Our pharmacist can recommend exactly the right cream or treatment to get your baby comfortable again quickly. Walk in any time — no appointment, and free on the NHS for eligible patients.',
+   symptoms:['Red, sore skin in nappy area','Skin that looks inflamed','Your baby crying during nappy changes','Spots or blisters','Warm skin in affected area'],
+   tags:['Gentle, soothing treatments','No appointment needed','Free on the NHS']},
+
+  {id:'teething', cat:'babies', ico:'🦷', name:'Teething',
+   tagline:'When your baby\'s in pain and nothing seems to work',
+   greet:'Teething is tough — on baby and on you 🦷',
+   head:'Watching your baby suffer through teething pain is one of the hardest things as a parent. When the crying doesn\'t stop and sleep goes out the window, you need proper help.',
+   body:'Our pharmacist will help you find the right relief for your little one. Walk in whenever you need us — no appointment, and free on the NHS for eligible patients.',
+   symptoms:['Sore, red gums','Drooling more than usual','Gnawing or chewing everything','Irritability & crying','Disturbed sleep','Mild fever'],
+   tags:['Safe treatments for baby','No appointment needed','Free on the NHS']},
+
+  // ── PAIN & COMFORT ──
+  {id:'backpain', cat:'pain', ico:'🦴', name:'Back Pain',
+   tagline:'For people aged 16 to 50 with acute lower back pain',
+   greet:'Back pain can stop you in your tracks 🦴',
+   head:'A bad episode of lower back pain can make every movement feel impossible. You don\'t have to wait in a GP queue to get relief.',
+   body:'Our pharmacist can assess your back pain and provide prescription-strength anti-inflammatory treatment through the NHS CAS service. Walk in today, no appointment needed, and free on the NHS for eligible patients aged 16–50.',
+   symptoms:['Aching or stiffness','Sharp pain','Pain when bending or lifting','Muscle tightness','Pain radiating to buttocks','Difficulty standing straight'],
+   tags:['Prescription treatment available','No appointment needed','Free on the NHS']},
+
+  {id:'toenail', cat:'pain', ico:'🦶', name:'Ingrowing Toenail',
+   tagline:'That sharp, nagging pain in your toe',
+   greet:'An ingrowing toenail is more painful than people realise 🦶',
+   head:'When your toenail grows into the surrounding skin, it can be really painful and make walking difficult. Left untreated it can become infected.',
+   body:'Our pharmacist can assess the nail and advise on the best course of action. Don\'t suffer in silence — walk in today. No appointment needed, and free on the NHS for eligible patients.',
+   symptoms:['Pain at the edge of the toenail','Redness & swelling','Skin growing over the nail','Discharge or oozing','Infection signs'],
+   tags:['Early treatment is best','No appointment needed','Free on the NHS']},
+
+  // ── WOMEN'S HEALTH ──
+  {id:'uti', cat:'womens', ico:'🌸', name:'Urinary Tract Infection (UTI)',
+   tagline:'That burning, urgent, uncomfortable feeling',
+   greet:'UTIs are painful and we can help fast 🌸',
+   head:'That burning, urgent, stinging feeling is one of the most uncomfortable things. UTIs need treating quickly — and you really shouldn\'t have to wait days for a GP appointment.',
+   body:'Our pharmacist can prescribe antibiotics for UTIs through the NHS CAS service. Walk in today, completely privately, and free on the NHS for eligible patients.',
+   symptoms:['Burning sensation when urinating','Needing to go urgently and frequently','Cloudy or strong-smelling urine','Pelvic discomfort','Lower tummy pain','Feeling unwell'],
+   tags:['Antibiotics available','Completely private','Free on the NHS']},
+
+  {id:'thrush', cat:'womens', ico:'💜', name:'Vulvovaginal Thrush',
+   tagline:'Itching, soreness and discharge that\'s worrying you',
+   greet:'Thrush is incredibly common — and completely treatable 💜',
+   head:'Vaginal thrush is one of the most common conditions we treat. It\'s uncomfortable and distressing, but it clears up quickly with the right treatment.',
+   body:'Our pharmacist will help you completely privately and without any judgement. Walk in any time — no appointment needed, and free on the NHS for eligible patients.',
+   symptoms:['Itching or soreness around the vagina','Thick white discharge','Pain during sex or urinating','Redness & swelling','Burning sensation'],
+   tags:['Completely private','No appointment needed','Free on the NHS']},
+
+  // ── MOUTH & TEETH ──
+  {id:'mouthulcers', cat:'mouth', ico:'🔴', name:'Mouth Ulcers',
+   tagline:'Painful sores making eating and drinking miserable',
+   greet:'Mouth ulcers can really make life difficult 🔴',
+   head:'Even a small mouth ulcer can cause significant pain — making eating, drinking and even talking uncomfortable.',
+   body:'We have treatments that help them heal faster and reduce the pain in the meantime. Just walk in — no appointment needed, and free on the NHS for eligible patients.',
+   symptoms:['Round or oval sore inside mouth','White or yellow centre with red edge','Pain — especially when eating','Difficulty swallowing','Multiple ulcers at once'],
+   tags:['Fast pain relief','No appointment needed','Free on the NHS']},
+
+  {id:'oralthrush', cat:'mouth', ico:'🦷', name:'Oral Thrush',
+   tagline:'White patches and soreness in your mouth or baby\'s mouth',
+   greet:'Oral thrush is very treatable — you\'re not alone 💛',
+   head:'Oral thrush can affect adults and babies alike. It can be uncomfortable and make eating painful — especially in very young babies.',
+   body:'Our pharmacist can provide the right treatment for you or your baby. Walk in any time, no appointment needed, and free on the NHS for eligible patients.',
+   symptoms:['White patches inside the mouth','Redness & soreness','Loss of taste','Unpleasant taste in mouth','Difficulty eating','Cracking at corners of mouth'],
+   tags:['Suitable for babies too','No appointment needed','Free on the NHS']},
+];
+
+// Map conditions to categories for quick lookup
+const COND_BY_CAT = {};
+CATS.forEach(c => { COND_BY_CAT[c.id] = CONDITIONS.filter(x => x.cat === c.id); });
+
+// ════════════════════════════════════
+//  RENDER CATEGORY GRID
+// ════════════════════════════════════
+function renderCatGrid() {
+  const grid = document.getElementById('catGrid');
+  grid.innerHTML = CATS.map(c => `
+    <div class="cat-card" onclick="showCat('${c.id}')">
+      <div class="cat-ico" style="background:${c.color}">${c.ico}</div>
+      <div class="cat-info">
+        <div class="cat-name">${c.name}</div>
+        <div class="cat-count">${COND_BY_CAT[c.id].length} condition${COND_BY_CAT[c.id].length>1?'s':''}</div>
+      </div>
+      <div class="cat-arrow">›</div>
+    </div>
+  `).join('');
+}
+
+// ════════════════════════════════════
+//  SEARCH
+// ════════════════════════════════════
+function doSearch(q) {
+  const catsWrap = document.getElementById('catsWrap');
+  const srWrap   = document.getElementById('searchResults');
+  const srList   = document.getElementById('srList');
+  const noRes    = document.getElementById('noResults');
+  q = q.trim().toLowerCase();
+  if (!q) {
+    catsWrap.style.display=''; srWrap.style.display='none'; noRes.style.display='none'; return;
+  }
+  catsWrap.style.display='none';
+  const hits = CONDITIONS.filter(c =>
+    c.name.toLowerCase().includes(q) ||
+    c.tagline.toLowerCase().includes(q) ||
+    c.symptoms.some(s => s.toLowerCase().includes(q))
+  );
+  if (!hits.length) {
+    srWrap.style.display='none'; noRes.style.display='block'; return;
+  }
+  noRes.style.display='none';
+  srWrap.style.display='block';
+  srList.innerHTML = hits.map(c => {
+    const cat = CATS.find(x=>x.id===c.cat);
+    return `<div class="sr-item" onclick="showDetail('${c.id}','home')">
+      <div class="sr-ico">${c.ico}</div>
+      <div><div class="sr-name">${c.name}</div><div class="sr-cat">${cat.ico} ${cat.name}</div></div>
+    </div>`;
+  }).join('');
+}
+
+// ════════════════════════════════════
+//  NAVIGATION
+// ════════════════════════════════════
+let prevView = 'home';
+
+function showView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function showHome() {
+  document.getElementById('searchInput').value='';
+  doSearch('');
+  showView('homeView');
+}
+
+function showCat(catId) {
+  prevView = 'cat';
+  const cat = CATS.find(c=>c.id===catId);
+  document.getElementById('cvIcon').textContent  = cat.ico;
+  document.getElementById('cvTitle').textContent = cat.name;
+  document.getElementById('cvSub').textContent   = cat.sub;
+  const list = document.getElementById('condList');
+  list.innerHTML = COND_BY_CAT[catId].map(c => `
+    <div class="cond-item" onclick="showDetail('${c.id}','cat')">
+      <div class="cond-ico">${c.ico}</div>
+      <div class="cond-info">
+        <div class="cond-name">${c.name}</div>
+        <div class="cond-hint">${c.tagline}</div>
+      </div>
+      <div class="cond-chev">›</div>
+    </div>
+  `).join('');
+  showView('catView');
+}
+
+function showDetail(condId, from) {
+  prevView = from;
+  const c = CONDITIONS.find(x=>x.id===condId);
+  document.getElementById('dIco').textContent    = c.ico;
+  document.getElementById('dTitle').innerHTML    = c.name;
+  document.getElementById('dTagline').textContent= c.tagline;
+  document.getElementById('wcGreet').textContent = c.greet;
+  document.getElementById('wcHead').textContent  = c.head;
+  document.getElementById('wcBody').textContent  = c.body;
+  document.getElementById('wcTags').innerHTML    = c.tags.map(t=>`<span class="wc-tag">✓ ${t}</span>`).join('');
+  document.getElementById('symChips').innerHTML  = c.symptoms.map(s=>`<span class="sym-chip">${s}</span>`).join('');
+  showView('detailView');
+}
+
+function goBack() {
+  if (prevView==='cat') showView('catView');
+  else showHome();
+}
+
+function ctaTap() {
+  alert('Come visit us at Moelwyn Pharmacy, Blaenau Ffestiniog — just walk in, no appointment needed! 💚');
+}
+
+// ════════════════════════════════════
+//  INIT
+// ════════════════════════════════════
+renderCatGrid();
+
+// Pollen particles
+const pc = document.getElementById('particles');
+for(let i=0;i<14;i++){
+  const d=document.createElement('div'); d.className='p';
+  const sz=3+Math.random()*5;
+  d.style.cssText=`left:${Math.random()*100}%;width:${sz}px;height:${sz}px;animation-duration:${10+Math.random()*16}s;animation-delay:${Math.random()*14}s`;
+  pc.appendChild(d);
+}
+</script>
+</body>
+</html>
